@@ -49,3 +49,31 @@
   .calculator { grid-template-columns: 1fr; }
   .calculator label { grid-template-rows: auto 52px; gap: 8px; }
 }
+.authority-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding-top: 24px;
+}
+.authority-gallery img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.context-grid a { color: #fcd000; text-underline-offset: 3px; }
+.cashier { margin-top: 36px; max-width: 850px; border-left: 4px solid #fcd000; padding-left: 24px; }
+.studio { display: flex; gap: 24px; align-items: center; margin-top: 40px; }
+.studio img { width: 180px; height: 200px; object-fit: cover; object-position: center; }
+.studio p { color: #eee; }
+.hero-logo {
+  width: clamp(175px, 20vw, 240px);
+  right: 16px;
+  bottom: 16px;
+  border: 1px solid rgba(252, 208, 0, .55);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .6);
+}
+@media (max-width: 760px) {
+  .authority-gallery { gap: 8px; }
+  .studio img { width: 120px; height: 150px; }
+  .hero-logo { width: clamp(145px, 44%, 190px); right: 10px; bottom: 10px; }
+}
