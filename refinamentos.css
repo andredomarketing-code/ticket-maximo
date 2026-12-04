@@ -1,0 +1,51 @@
+/* Campos alinhados mesmo quando os rótulos ocupam duas linhas. */
+.calculator label {
+  display: grid;
+  grid-template-rows: minmax(2.8em, auto) 52px;
+  align-items: end;
+  min-width: 0;
+  line-height: 1.4;
+}
+.calculator input,
+.calculator select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 52px;
+  min-height: 52px;
+  margin: 0;
+  border: 1px solid #aaa;
+  border-radius: 0;
+  background-color: #151515;
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  padding: 0 14px;
+}
+.calculator select {
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 7 5 5 5-5' fill='none' stroke='%23fcd000' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  background-size: 20px;
+}
+.calculator input:hover,.calculator select:hover { border-color: #fcd000; }
+.calculator input:focus-visible,.calculator select:focus-visible { outline-color: #fcd000; }
+.photo-grid {
+  gap: 24px;
+  margin-top: 48px;
+}
+.photo-grid img {
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-bottom: 4px solid #fcd000;
+}
+@media (max-width: 760px) {
+  .calculator { column-gap: 14px; row-gap: 18px; }
+  .photo-grid { grid-template-columns: 1fr; gap: 24px; }
+  .photo-grid img { height: auto; aspect-ratio: auto; object-fit: contain; }
+}
+@media (max-width: 360px) {
+  .calculator { grid-template-columns: 1fr; }
+  .calculator label { grid-template-rows: auto 52px; gap: 8px; }
+}
