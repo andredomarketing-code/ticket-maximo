@@ -23,3 +23,44 @@ let reported=false;
 form.addEventListener('input',()=>{if(reported)return; reported=true; if(typeof window.gtag==='function') window.gtag('event','calculator_use'); if(typeof window.fbq==='function') window.fbq('trackCustom','CalculatorUse');});
 new IntersectionObserver(entries=>document.querySelector('#mobile-cta').classList.toggle('visible',!entries[0].isIntersecting)).observe(document.querySelector('.hero'));
 calculate();
+
+const gallery = document.querySelector('.photo-gallery');
+if (gallery) {
+  const photos = [...gallery.querySelectorAll('.gallery-frame')];
+  const thumbnails = document.createElement('div');
+  thumbnails.className = 'gallery-thumbnails';
+  thumbnails.setAttribute('role', 'group');
+  thumbnails.setAttribute('aria-label', 'Escolha uma foto');
+
+  const controls = photos.map((photo, index) => {
+    const image = photo.querySelector('img');
+    const caption = photo.querySelector('figcaption');
+    const button = document.createElement('button');
+    const preview = document.createElement('img');
+
+    photo.id = 'galeria-foto-' + (index + 1);
+    button.type = 'button';
+    button.className = 'gallery-thumbnail';
+    button.setAttribute('aria-label', caption.textContent);
+    button.setAttribute('aria-controls', photo.id);
+    preview.src = image.getAttribute('src');
+    preview.alt = '';
+    preview.loading = 'lazy';
+    button.append(preview);
+    button.addEventListener('click', () => showPhoto(index));
+    thumbnails.append(button);
+    return button;
+  });
+
+  function showPhoto(selected) {
+    photos.forEach((photo, index) => {
+      const active = index === selected;
+      photo.hidden = !active;
+      controls[index].setAttribute('aria-pressed', String(active));
+    });
+  }
+
+  gallery.append(thumbnails);
+  gallery.classList.add('gallery-ready');
+  showPhoto(0);
+}
