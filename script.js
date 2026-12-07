@@ -24,8 +24,7 @@ form.addEventListener('input',()=>{if(reported)return; reported=true; if(typeof 
 new IntersectionObserver(entries=>document.querySelector('#mobile-cta').classList.toggle('visible',!entries[0].isIntersecting)).observe(document.querySelector('.hero'));
 calculate();
 
-const gallery = document.querySelector('.photo-gallery');
-if (gallery) {
+for (const gallery of document.querySelectorAll('.photo-gallery')) {
   const photos = [...gallery.querySelectorAll('.gallery-frame')];
   const thumbnails = document.createElement('div');
   thumbnails.className = 'gallery-thumbnails';
@@ -38,7 +37,7 @@ if (gallery) {
     const button = document.createElement('button');
     const preview = document.createElement('img');
 
-    photo.id = 'galeria-foto-' + (index + 1);
+    photo.id = gallery.id + '-foto-' + (index + 1);
     button.type = 'button';
     button.className = 'gallery-thumbnail';
     button.setAttribute('aria-label', caption.textContent);

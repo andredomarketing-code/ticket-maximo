@@ -30,20 +30,8 @@
 }
 .calculator input:hover,.calculator select:hover { border-color: #fcd000; }
 .calculator input:focus-visible,.calculator select:focus-visible { outline-color: #fcd000; }
-.photo-grid {
-  gap: 24px;
-  margin-top: 48px;
-}
-.photo-grid img {
-  height: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  border-bottom: 4px solid #fcd000;
-}
 @media (max-width: 760px) {
   .calculator { column-gap: 14px; row-gap: 18px; }
-  .photo-grid { grid-template-columns: 1fr; gap: 24px; }
-  .photo-grid img { height: auto; aspect-ratio: auto; object-fit: contain; }
 }
 @media (max-width: 360px) {
   .calculator { grid-template-columns: 1fr; }
@@ -114,10 +102,6 @@ body {
   text-wrap: balance;
 }
 .context h2 { margin-top: 0; }
-.photo-grid img {
-  filter: saturate(.78) sepia(.12) contrast(1.06);
-}
-.photo-grid .fundace-photo { object-position: center 40%; }
 .offer-card > .eyebrow { margin-top: 0; text-transform: uppercase; }
 .offer-price { margin: 18px 0 24px; }
 .offer-price strong {
@@ -151,7 +135,6 @@ body {
     bottom: 10px;
     width: min(56%, 210px);
   }
-  .photo-grid .fundace-photo { object-fit: contain; }
 }
 @media (max-width: 380px) {
   .wordmark { font-size: 16px; }
@@ -185,13 +168,28 @@ body {
   margin-top: 0;
   font-size: clamp(36px, 6vw, 64px);
 }
+.proof .eyebrow { text-transform: uppercase; }
+.proof h3 {
+  margin: clamp(40px, 7vw, 80px) 0 8px;
+  font: 700 clamp(28px, 4vw, 44px)/1.1 'Barlow Condensed', Impact, sans-serif;
+}
+.proof-intro {
+  margin: 0 0 24px;
+  color: #ddd;
+}
 .photo-gallery {
+  --photo-count: 3;
+  --thumbnail-width: 24%;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--photo-count), minmax(0, 1fr));
   gap: 16px;
 }
+.photo-gallery-four {
+  --photo-count: 4;
+  --thumbnail-width: 18%;
+}
 .photo-gallery.gallery-ready {
-  grid-template-columns: minmax(0, 1fr) minmax(112px, 24%);
+  grid-template-columns: minmax(0, 1fr) minmax(112px, var(--thumbnail-width));
   align-items: start;
 }
 .gallery-frame {
@@ -204,6 +202,7 @@ body {
   aspect-ratio: 3 / 2;
   object-fit: cover;
 }
+.gallery-frame img.gallery-portrait { object-fit: contain; }
 .gallery-frame figcaption {
   border-top: 3px solid var(--yellow);
   padding: 12px 16px;
@@ -250,7 +249,7 @@ body {
     grid-template-columns: minmax(0, 1fr);
   }
   .gallery-thumbnails {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--photo-count), minmax(0, 1fr));
     gap: 8px;
   }
 }
