@@ -12,13 +12,31 @@ function calculate() {
   document.querySelector('#annual').textContent=money.format(monthly*12);
 }
 form.addEventListener('input',calculate); form.addEventListener('change',calculate); form.addEventListener('submit',e=>e.preventDefault());
-document.querySelectorAll('.checkout').forEach(link=>{
-  if(CHECKOUT_URL==='#'){link.addEventListener('click',e=>e.preventDefault());return;}
-  const url=new URL(CHECKOUT_URL), params=new URLSearchParams(location.search);
-  for(const key of ['src','sck','utm_source','utm_medium','utm_campaign','utm_content','utm_term']) if(params.has(key)) url.searchParams.set(key,params.get(key));
-  link.href=url.toString(); link.removeAttribute('aria-disabled');
-  link.addEventListener('click',()=>{if(typeof window.gtag==='function') window.gtag('event','checkout_click'); if(typeof window.fbq==='function') window.fbq('trackCustom','CheckoutClick');});
-});
+const checkout = document.querySelector('.checkout');
+if (CHECKOUT_URL === '#') {
+  checkout.addEventListener('click', event => event.preventDefault());
+} else {
+  const checkoutUrl = new URL(CHECKOUT_URL);
+  const params = new URLSearchParams(location.search);
+  for (const key of ['src', 'sck', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) {
+    if (params.has(key)) checkoutUrl.searchParams.set(key, params.get(key));
+  }
+  checkout.href = checkoutUrl.toString();
+  checkout.removeAttribute('aria-disabled');
+  document.querySelector('#checkout-status').hidden = true;
+  checkout.addEventListener('click', () => {
+    if (typeof window.gtag === 'function') window.gtag('event', 'checkout_click');
+    if (typeof window.fbq === 'function') window.fbq('trackCustom', 'CheckoutClick');
+  });
+
+  const launchCondition = document.querySelector('#launch-condition');
+  const launchDeadline = Date.parse(launchCondition.querySelector('time').dateTime) + 60_000;
+  const timeLeft = launchDeadline - Date.now();
+  if (timeLeft > 0) {
+    launchCondition.hidden = false;
+    setTimeout(() => { launchCondition.hidden = true; }, timeLeft);
+  }
+}
 let reported=false;
 form.addEventListener('input',()=>{if(reported)return; reported=true; if(typeof window.gtag==='function') window.gtag('event','calculator_use'); if(typeof window.fbq==='function') window.fbq('trackCustom','CalculatorUse');});
 new IntersectionObserver(entries=>document.querySelector('#mobile-cta').classList.toggle('visible',!entries[0].isIntersecting)).observe(document.querySelector('.hero'));

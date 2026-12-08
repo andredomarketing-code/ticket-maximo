@@ -114,16 +114,6 @@ body {
   margin: 6px 0 0;
   font-size: clamp(20px, 3vw, 28px);
 }
-.offer-extras {
-  margin-top: 24px;
-  padding: 18px 22px;
-  border-left: 3px solid var(--yellow);
-  background: #1c1c1c;
-}
-.offer-extras h3 { margin: 0; font-size: 20px; }
-.offer-extras p { margin: 8px 0 0; }
-.offer-extras strong { color: var(--yellow); }
-.offer-extras ul { margin-bottom: 0; }
 .closing img {
   width: clamp(180px, 28vw, 280px);
   height: auto;
@@ -252,4 +242,115 @@ body {
     grid-template-columns: repeat(var(--photo-count), minmax(0, 1fr));
     gap: 8px;
   }
+}
+
+.hero h1 {
+  font-size: clamp(43px, 5.4vw, 76px);
+  text-wrap: balance;
+}
+.enroll-cta {
+  text-transform: uppercase;
+  line-height: 1.35;
+}
+.checkout-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+.checkout-provider {
+  padding: 3px 8px;
+  border: 1px solid #8c8c8c;
+  border-radius: 4px;
+}
+.card-brands {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card-brands li {
+  display: grid;
+  width: 46px;
+  height: 28px;
+  place-items: center;
+  border-radius: 4px;
+  background: #fff;
+}
+.card-visa {
+  color: #142787;
+  font-size: 13px;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+}
+.card-mastercard span {
+  display: block;
+  width: 29px;
+  height: 17px;
+  background: radial-gradient(circle at 9px 50%, #eb001b 8px, transparent 8.5px),
+    radial-gradient(circle at 20px 50%, #ff9c17 8px, transparent 8.5px);
+}
+.offer-card small[hidden] { display: none; }
+.launch-condition {
+  padding: 10px 14px;
+  border-left: 3px solid var(--yellow);
+  background: #202020;
+}
+.offer-extras {
+  grid-column: 1 / -1;
+}
+.offer-extras > h3 {
+  margin: 0;
+  font: 800 clamp(35px, 5vw, 54px)/1.04 'Barlow Condensed', Impact, sans-serif;
+}
+.offer-extras > p { margin: 8px 0 24px; }
+.bonus-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.bonus-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border: 1px solid #615433;
+  background: #171717;
+}
+.bonus-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.bonus-copy {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(16px, 3vw, 28px);
+}
+.bonus-copy .eyebrow { margin: 0 0 8px; text-transform: uppercase; }
+.bonus-copy h4 {
+  margin: 0 0 14px;
+  font: 700 clamp(27px, 3.3vw, 40px)/1.1 'Barlow Condensed', Impact, sans-serif;
+  text-wrap: balance;
+}
+.bonus-price { margin: auto 0 0; }
+.bonus-price strong { color: var(--yellow); font-size: 1.3em; }
+.offer-benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin: 24px 0 0;
+  padding-left: 20px;
+  font-weight: 600;
+}
+.offer-benefits li::marker { color: var(--yellow); }
+@media (max-width: 760px) {
+  .hero h1 { font-size: clamp(38px, 10vw, 58px); }
+  .bonus-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
