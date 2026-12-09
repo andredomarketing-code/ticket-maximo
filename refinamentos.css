@@ -77,13 +77,18 @@ body {
   align-items: center;
   gap: 8px;
 }
+.hero-art > .hero-photo {
+  display: block;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 45% center;
+}
 .hero-logo {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
+  position: relative;
   display: grid;
-  width: clamp(190px, 21vw, 254px);
-  margin: 0;
+  width: clamp(170px, 17vw, 218px);
+  margin: -30px 16px 0 auto;
   border: 1px solid #fcd0008c;
   background: #121212;
   box-shadow: 0 12px 32px #0009;
@@ -120,16 +125,21 @@ body {
   margin: 0 auto 30px;
 }
 @media (max-width: 760px) {
+  .hero-art > .hero-photo { aspect-ratio: 16 / 9; }
   .hero-logo {
-    right: 10px;
-    bottom: 10px;
-    width: min(56%, 210px);
+    width: min(56%, 190px);
+    margin: -18px 10px 0 auto;
   }
 }
 @media (max-width: 380px) {
   .wordmark { font-size: 16px; }
 }
 
+.author-grid .author-portrait {
+  width: min(100%, 373px);
+  height: auto;
+  justify-self: center;
+}
 .strip {
   background: var(--yellow);
   padding: 0;
