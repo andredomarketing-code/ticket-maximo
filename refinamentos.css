@@ -107,7 +107,7 @@ body {
   z-index: 1;
   right: clamp(10px, 1.3vw, 18px);
   top: 50%;
-  width: min(clamp(130px, 36%, 190px), 40%);
+  width: clamp(107px, 30.5%, 164px);
   transform: translateY(-50%);
   margin: 0;
   border: 1px solid #fcd0008c;
@@ -119,7 +119,7 @@ body {
   height: auto;
 }
 .hero-logo figcaption {
-  padding: 4px 6px 8px;
+  padding: 4px 3px 8px;
   font-size: clamp(10px, 1vw, 12px);
   font-weight: 800;
   line-height: 1.2;
@@ -153,7 +153,6 @@ body {
 }
 @media (max-width: 380px) {
   .wordmark { font-size: 16px; }
-  .hero-logo figcaption { padding-inline: 3px; }
 }
 
 .author-grid .author-portrait {
