@@ -93,24 +93,22 @@ body {
 .hero-art {
   position: relative;
   isolation: isolate;
-  height: clamp(270px, 32vw, 460px);
+  max-width: none;
   overflow: hidden;
   border: 1px solid #fcd00032;
 }
 .hero-art > img.hero-photo {
-  position: absolute;
-  inset: 0;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: right center;
+  height: auto;
+  max-height: none;
 }
 .hero-logo {
   position: absolute;
   z-index: 1;
   right: clamp(10px, 1.3vw, 18px);
-  bottom: clamp(10px, 1.3vw, 18px);
-  width: clamp(130px, 36%, 190px);
+  top: 50%;
+  width: min(clamp(130px, 36%, 190px), 40%);
+  transform: translateY(-50%);
   margin: 0;
   border: 1px solid #fcd0008c;
   background: #121212;
@@ -152,10 +150,10 @@ body {
     max-width: 540px;
     justify-self: end;
   }
-  .hero-art { height: clamp(238px, 79vw, 340px); }
 }
 @media (max-width: 380px) {
   .wordmark { font-size: 16px; }
+  .hero-logo figcaption { padding-inline: 3px; }
 }
 
 .author-grid .author-portrait {
