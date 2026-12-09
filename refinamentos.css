@@ -77,34 +77,25 @@ body {
   align-items: center;
   gap: 8px;
 }
-.hero-art > .hero-photo {
-  display: block;
-  height: auto;
-  aspect-ratio: 4 / 3;
+.hero-art {
+  border: 1px solid #fcd00032;
+  background: #101010;
+}
+.hero-art > img.hero-photo {
+  height: clamp(260px, 30vw, 410px);
   object-fit: cover;
-  object-position: 45% center;
+  object-position: right center;
 }
 .hero-logo {
-  position: relative;
   display: grid;
-  width: clamp(170px, 17vw, 218px);
-  margin: -30px 16px 0 auto;
-  border: 1px solid #fcd0008c;
-  background: #121212;
-  box-shadow: 0 12px 32px #0009;
+  justify-items: center;
+  padding: 10px 16px;
+  border-top: 1px solid #fcd00040;
+  background: radial-gradient(ellipse at center, #261d10, #101010 76%);
 }
 .hero-logo img {
-  width: 100%;
+  width: min(100%, 208px);
   height: auto;
-}
-.hero-logo figcaption {
-  padding: 4px 8px 12px;
-  font-size: 12px;
-  font-weight: 800;
-  line-height: 1.25;
-  text-align: center;
-  text-transform: uppercase;
-  text-wrap: balance;
 }
 .context h2 { margin-top: 0; }
 .offer-card > .eyebrow { margin-top: 0; text-transform: uppercase; }
@@ -125,11 +116,14 @@ body {
   margin: 0 auto 30px;
 }
 @media (max-width: 760px) {
-  .hero-art > .hero-photo { aspect-ratio: 16 / 9; }
-  .hero-logo {
-    width: min(56%, 190px);
-    margin: -18px 10px 0 auto;
+  .hero-art {
+    width: 100%;
+    max-width: 540px;
+    justify-self: end;
   }
+  .hero-art > img.hero-photo { height: clamp(210px, 61vw, 310px); }
+  .hero-logo { padding: 6px 12px; }
+  .hero-logo img { width: clamp(160px, 51vw, 200px); }
 }
 @media (max-width: 380px) {
   .wordmark { font-size: 16px; }
