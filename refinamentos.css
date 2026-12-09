@@ -98,12 +98,22 @@ body {
   right: clamp(10px, 1.3vw, 18px);
   bottom: clamp(10px, 1.3vw, 18px);
   width: clamp(130px, 36%, 190px);
+  margin: 0;
   border: 1px solid #fcd0008c;
+  background: #121212;
   box-shadow: 0 8px 24px #0009;
 }
 .hero-logo img {
   width: 100%;
   height: auto;
+}
+.hero-logo figcaption {
+  padding: 4px 6px 8px;
+  font-size: clamp(10px, 1vw, 12px);
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
 }
 .context h2 { margin-top: 0; }
 .offer-card > .eyebrow { margin-top: 0; text-transform: uppercase; }
